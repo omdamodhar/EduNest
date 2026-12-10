@@ -27,4 +27,13 @@ public class Course extends BaseEntity {
     @Column(nullable = false, length = 20)
     @Builder.Default 
     private CourseStatus status = CourseStatus.DRAFT;
+    
+    
+    
+    
+    
+    
+    
+    @Column
+    private int test;
 }

@@ -1,5 +1,4 @@
 package com.edunest.entity;
-
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
