@@ -24,4 +24,9 @@ public class TeacherProfile extends BaseEntity {
     
     @Column(columnDefinition = "TEXT") 
     private String bio;
+
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, columnDefinition = "ENUM('PENDING','APPROVED') DEFAULT 'PENDING'")
+    private TeacherApprovalStatus approvalStatus = TeacherApprovalStatus.PENDING;
 }
