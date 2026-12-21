@@ -1,0 +1,54 @@
+CREATE DATABASE IF NOT EXISTS `edunest_Learning`
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
+USE `edunest_Learning`;
+
+CREATE TABLE IF NOT EXISTS login_details (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('STUDENT', 'TEACHER', 'ADMIN') NOT NULL DEFAULT 'STUDENT',
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    CONSTRAINT uq_login_details_email UNIQUE (email)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS student_profiles (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    phone VARCHAR(20),
+    address VARCHAR(255),
+    education VARCHAR(150),
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    CONSTRAINT uq_student_profiles_user UNIQUE (user_id),
+    CONSTRAINT fk_student_profiles_user FOREIGN KEY (user_id) REFERENCES login_details(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS teacher_profiles (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    qualification VARCHAR(150),
+    expertise VARCHAR(150),
+    experience INT,
+    bio TEXT,
+    approval_status ENUM('PENDING', 'APPROVED') NOT NULL DEFAULT 'PENDING',
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    CONSTRAINT uq_teacher_profiles_user UNIQUE (user_id),
+    CONSTRAINT fk_teacher_profiles_user FOREIGN KEY (user_id) REFERENCES login_details(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS courses (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    teacher_id BIGINT NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    description TEXT,
+    price DECIMAL(10, 2) NOT NULL,
+    duration VARCHAR(50),
+    status ENUM('DRAFT', 'PUBLISHED', 'ARCHIVED') NOT NULL DEFAULT 'DRAFT',
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    CONSTRAINT fk_courses_teacher FOREIGN KEY (teacher_id) REFERENCES login_details(id)
+) ENGINE=InnoDB;
